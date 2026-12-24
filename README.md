@@ -11,7 +11,7 @@ A small Express app for collecting quotes: it lists quotes stored in MongoDB and
 
 ## Tech stack
 
-- Node.js (`engines.node` is 14.17.0) and Express 4
+- Node.js 22.24.0 or later and Express 4
 - MongoDB via the official `mongodb` driver (database and collection both named `quotes`)
 - EJS templates, vanilla JavaScript (`fetch`) for update/delete
 - `nodemon` for development
