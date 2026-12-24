@@ -1,21 +1,19 @@
 const express = require('express');
-const bodyParser= require('body-parser');
 const MongoClient = require('mongodb').MongoClient;
-var mongoose = require('mongoose');
 
 const app = express();
 app.set('view engine', 'ejs');
 
 const url = process.env.MONGODB_URI;
 
-MongoClient.connect(url, { useUnifiedTopology: true })
+MongoClient.connect(url)
   .then(client => {
     const db = client.db('quotes');
 
     app.use(express.static(__dirname + '/public'));
-    app.use(bodyParser.json());
+    app.use(express.json());
 
-    app.use(bodyParser.urlencoded({ extended: true }));
+    app.use(express.urlencoded({ extended: true }));
 
       app.listen(process.env.PORT || 3000, function() {
         console.log('Listening on PORT 3000')
